@@ -441,6 +441,7 @@
     .toast.warn { border-color: var(--amber); color: #fcd34d; }
     .toast.err { border-color: var(--rose); color: #fda4af; }
   </style>
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 </head>
 <body>
   <div class="app">
@@ -1063,7 +1064,13 @@
       micActive: false,
       recognition: null,
       isTransitioning: false,
-      lastMatchedTranscript: ''
+      lastMatchedTranscript: '',
+      // Online (PeerJS) durumları
+      peer: null,
+      conn: null,
+      isOnline: false,
+      isHost: false,
+      myPlayerIndex: 0
     };
 
     const imageCache = new Map();
@@ -1183,18 +1190,114 @@
       }
       const myNick = (document.getElementById('myNickInput').value || '').trim() || 'Oyuncu';
       const st = document.getElementById('createStatusText');
-      try {
-        localStorage.setItem('rem_active_room', code);
-        localStorage.setItem('rem_room_' + code, JSON.stringify({
-          createdAt: Date.now(),
-          hostNick: myNick,
-          selected: state.selected,
-          status: 'waiting',
-          guestNick: ''
-        }));
-      } catch (e) {}
-      if (st) st.textContent = `Oda kuruldu! (${code}) Birinin katılması bekleniyor…`;
-      showToast(`Oda ${code} kuruldu! Arkadaşın katılınca oyun otomatik başlayacak.`, 'ok');
+
+      if (state.peer) {
+        try { state.peer.destroy(); } catch (e) {}
+        state.peer = null;
+      }
+
+      if (typeof Peer === 'undefined') {
+        showToast('Online bağlantı kütüphanesi yüklenemedi. İnternetini kontrol et.', 'err');
+        return;
+      }
+
+      if (st) st.textContent = `Oda (${code}) açılıyor…`;
+      const peerId = 'rem-malikane-' + code;
+      const peer = new Peer(peerId);
+      state.peer = peer;
+      state.isHost = true;
+      state.myPlayerIndex = 0;
+
+      peer.on('open', () => {
+        if (st) st.textContent = `Online oda kuruldu! (${code}) Arkadaşının katılması bekleniyor…`;
+        showToast(`Online oda ${code} hazır! Kodu arkadaşına gönder.`, 'ok');
+      });
+
+      peer.on('connection', (conn) => {
+        state.conn = conn;
+        state.isOnline = true;
+        setupPeerConnection(conn);
+      });
+
+      peer.on('error', (err) => {
+        if (err && err.type === 'unavailable-id') {
+          if (st) st.textContent = 'Bu kod zaten kullanımda, "Yeni Kod" butonuna bas.';
+          showToast('Bu kod kullanımda, yeni kod al!', 'warn');
+        } else {
+          showToast('Bağlantı hatası: ' + (err.type || 'bilinmiyor'), 'err');
+        }
+      });
+    }
+
+    function setupPeerConnection(conn) {
+      conn.on('data', (msg) => {
+        if (!msg || typeof msg !== 'object') return;
+        if (msg.type === 'join' && state.isHost) {
+          state.players[1].name = msg.nick || 'Rakip';
+          state.deck = buildDeck();
+          const payload = {
+            type: 'start',
+            hostNick: (document.getElementById('myNickInput').value || '').trim() || 'Oyuncu',
+            guestNick: state.players[1].name,
+            selected: state.selected,
+            deck: state.deck
+          };
+          conn.send(payload);
+          showToast(state.players[1].name + ' bağlandı! Oyun başlıyor…', 'ok');
+          startOnlineMatch(payload.hostNick, payload.guestNick, state.deck, 0);
+        } else if (msg.type === 'start' && !state.isHost) {
+          state.selected = msg.selected || state.selected;
+          renderCategories();
+          showToast('Odaya bağlandın! Oyun başlıyor…', 'ok');
+          startOnlineMatch(msg.hostNick, msg.guestNick, msg.deck, 1);
+        } else if (msg.type === 'correct') {
+          applyCorrect(false);
+        } else if (msg.type === 'pass') {
+          applyPass(false);
+        } else if (msg.type === 'finish') {
+          finishGame(false);
+        }
+      });
+
+      conn.on('close', () => {
+        if (state.active) {
+          showToast('Rakibin bağlantısı koptu.', 'warn');
+        }
+        state.isOnline = false;
+        state.conn = null;
+      });
+    }
+
+    function startOnlineMatch(hostNick, guestNick, deck, myIdx) {
+      state.isOnline = true;
+      state.myPlayerIndex = myIdx;
+      state.players = [
+        { name: hostNick, score: 0, time: START_SECONDS },
+        { name: guestNick, score: 0, time: START_SECONDS }
+      ];
+      state.turn = 0;
+      state.deck = Array.isArray(deck) ? deck : buildDeck();
+      state.active = true;
+      state.isTransitioning = false;
+
+      document.getElementById('homeScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('gameScreen').classList.remove('hidden');
+
+      document.getElementById('p1Name').textContent = hostNick;
+      document.getElementById('p2Name').textContent = guestNick;
+      document.getElementById('matchCatInfo').textContent = '🟢 Online VS · ' + state.selected.length + ' kategori';
+
+      nextCard();
+      updateUI();
+      startClock();
+      document.getElementById('guessInput').focus();
+    }
+
+    function sendNet(data) {
+      if (state.isOnline && state.conn && state.conn.open) {
+        try { state.conn.send(data); } catch (e) {}
+      }
     }
 
     function copyRoomLink() {
@@ -1222,30 +1325,43 @@
         showToast('Lütfen 5 haneli geçerli bir oda kodu gir.', 'warn');
         return;
       }
+      if (typeof Peer === 'undefined') {
+        showToast('Online bağlantı kütüphanesi yüklenemedi.', 'err');
+        return;
+      }
+
       document.getElementById('roomCodeBox').textContent = code;
       const myNick = (document.getElementById('myNickInput').value || '').trim() || 'Oyuncu';
-      let hostName = 'Rakip';
-      try {
-        const saved = localStorage.getItem('rem_room_' + code);
-        if (saved) {
-          const data = JSON.parse(saved);
-          if (data.hostNick) hostName = data.hostNick;
-          if (Array.isArray(data.selected) && data.selected.length > 0) {
-            state.selected = data.selected;
-            renderCategories();
-          }
-          localStorage.setItem('rem_room_' + code, JSON.stringify({
-            ...data,
-            status: 'started',
-            guestNick: myNick,
-            startedAt: Date.now()
-          }));
-        }
-      } catch (e) {}
-      state.players[1].name = hostName;
-      statusEl.textContent = code + ' odasına katıldın! Kurucu: ' + hostName;
-      showToast(code + ' kodlu odaya katıldın! Oyun başlıyor...', 'ok');
-      setTimeout(() => { startMatch(); }, 350);
+      statusEl.textContent = code + ' odasına bağlanılıyor…';
+
+      if (state.peer) {
+        try { state.peer.destroy(); } catch (e) {}
+        state.peer = null;
+      }
+
+      const peer = new Peer();
+      state.peer = peer;
+      state.isHost = false;
+      state.myPlayerIndex = 1;
+
+      peer.on('open', () => {
+        const conn = peer.connect('rem-malikane-' + code);
+        state.conn = conn;
+        conn.on('open', () => {
+          state.isOnline = true;
+          setupPeerConnection(conn);
+          conn.send({ type: 'join', nick: myNick });
+        });
+        conn.on('error', () => {
+          statusEl.textContent = 'Oda bulunamadı. Arkadaşının "Odayı Kur & Bekle" dediğinden emin ol.';
+          showToast('Odaya bağlanılamadı!', 'err');
+        });
+      });
+
+      peer.on('error', () => {
+        statusEl.textContent = 'Oda bulunamadı. Kodu kontrol et veya arkadaşın odayı kurduğunda tekrar dene.';
+        showToast('Oda bulunamadı!', 'err');
+      });
     }
 
     function buildDeck() {
@@ -1399,8 +1515,18 @@
 
     function handleCorrect() {
       if (!state.active || state.isTransitioning) return;
+      if (state.isOnline && state.turn !== state.myPlayerIndex) {
+        showToast('Şu an rakibinin sırası!', 'warn');
+        return;
+      }
+      applyCorrect(true);
+    }
+
+    function applyCorrect(sendToPeer) {
+      if (!state.active || state.isTransitioning) return;
       state.isTransitioning = true;
 
+      if (sendToPeer) sendNet({ type: 'correct' });
       state.players[state.turn].score += 1;
       showToast('Doğru! +1 Puan · Sıra geçiyor', 'ok');
       state.turn = state.turn === 0 ? 1 : 0;
@@ -1426,7 +1552,17 @@
 
     function passCard() {
       if (!state.active || state.isTransitioning) return;
+      if (state.isOnline && state.turn !== state.myPlayerIndex) {
+        showToast('Şu an rakibinin sırası!', 'warn');
+        return;
+      }
+      applyPass(true);
+    }
+
+    function applyPass(sendToPeer) {
+      if (!state.active || state.isTransitioning) return;
       state.isTransitioning = true;
+      if (sendToPeer) sendNet({ type: 'pass' });
       const skippedName = state.current ? state.current.name : '';
       showToast(skippedName ? `Pas geçildi! Cevap: ${skippedName}` : 'Pas geçildi', 'warn');
       setTimeout(() => {
@@ -1507,11 +1643,11 @@
       const st = document.getElementById('micStatusText');
       if (st) st.textContent = 'Mikrofon kapalı. PAS yalnızca butona tıklayarak çalışır.';
     }
-
-    function finishGame() {
+    function finishGame(sendToPeer = true) {
       state.active = false;
       clearInterval(state.timer);
       stopMic();
+      if (sendToPeer) sendNet({ type: 'finish' });
 
       const p1 = state.players[0];
       const p2 = state.players[1];
