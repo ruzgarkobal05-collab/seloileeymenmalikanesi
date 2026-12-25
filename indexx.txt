@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rüzgar ve Eymen'in Malikanesi</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --bg-card: #131a2a;
+      --bg-card-2: #192236;
+      --border: #27324b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: radial-gradient(circle at top, #18223a 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding: 16px;
+    }
+
+    .app {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--emerald));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35);
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .hidden { display: none !important; }
+
+    .panel {
+      background: rgba(19, 26, 42, 0.92);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    }
+
+    .lobby-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 720px) {
+      .lobby-grid { grid-template-columns: 1fr; }
+    }
+
+    .label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #0d1322;
+      color: var(--text);
+      font-size: 0.96rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input:focus {
+      border-color: var(--accent);
+    }
+
+    .muted {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.2s, border-color 0.2s;
+      color: var(--text);
+      background: var(--bg-card-2);
+    }
+
+    .btn:hover { background: #222e47; }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #4f46e5);
+      box-shadow: 0 6px 18px rgba(99, 102, 241, 0.35);
+    }
+    .btn-primary:hover { background: linear-gradient(135deg, #4f46e5, #4338ca); }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, #10b981, #059669);
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.3);
+    }
+
+    .btn-amber {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.5);
+      color: #fcd34d;
+    }
+    .btn-amber:hover { background: rgba(245, 158, 11, 0.28); }
+
+    .btn-danger {
+      background: rgba(244, 63, 94, 0.16);
+      border-color: rgba(244, 63, 94, 0.45);
+      color: #fda4af;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      border-radius: 10px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      background: #0d1322;
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .room-code-box {
+      font-size: 1.5rem;
+      font-weight: 900;
+      letter-spacing: 0.22em;
+      text-align: center;
+      padding: 12px;
+      border-radius: 12px;
+      background: #0d1322;
+      border: 1px dashed var(--accent);
+      color: #a5b4fc;
+      margin: 10px 0;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .cat-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 10px;
+    }
+
+    .cat-card {
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #0f1626;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.15s ease;
+    }
+
+    .cat-card:hover {
+      border-color: #4f46e5;
+      background: #162038;
+    }
+
+    .cat-card.selected {
+      border-color: var(--emerald);
+      background: rgba(16, 185, 129, 0.14);
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.35);
+    }
+
+    .cat-emoji { font-size: 1.5rem; }
+    .cat-name { font-weight: 800; font-size: 0.9rem; display: block; }
+    .cat-count { font-size: 0.76rem; color: var(--muted); }
+
+    .start-bar {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Game Screen */
+    .players-bar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 600px) {
+      .players-bar { grid-template-columns: 1fr; text-align: center; }
+    }
+
+    .player-box {
+      background: #0f1626;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .player-box.active {
+      border-color: var(--emerald);
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.25);
+    }
+
+    .player-name { font-weight: 800; font-size: 1rem; }
+    .player-score { font-size: 0.82rem; color: var(--muted); }
+    .player-time {
+      font-size: 1.7rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: #f8fafc;
+    }
+    .player-time.low { color: var(--rose); }
+
+    .vs-badge {
+      font-weight: 900;
+      font-size: 0.9rem;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #0d1322;
+      border: 1px solid var(--border);
+    }
+
+    .photo-stage {
+      background: #0a0f1c;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      height: 340px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .photo-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #0d1322;
+    }
+
+    .logo-crop-wrap {
+      width: 240px;
+      height: 180px;
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      position: relative;
+    }
+
+    .logo-crop-wrap img {
+      width: 128%;
+      height: 128%;
+      max-width: none;
+      max-height: none;
+      object-fit: contain;
+      object-position: center 42%;
+      background: #fff;
+      border-radius: 0;
+    }
+
+    .cat-pill {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #c7d2fe;
+    }
+
+    .lang-sample {
+      font-size: clamp(1.8rem, 4.5vw, 3rem);
+      font-weight: 800;
+      text-align: center;
+      padding: 20px;
+      color: #f8fafc;
+      line-height: 1.4;
+    }
+
+    .guess-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .guess-form .input {
+      flex: 1 1 220px;
+    }
+
+    .mic-status {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+      z-index: 999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    .toast.show { opacity: 1; }
+    .toast.ok { border-color: var(--emerald); color: #6ee7b7; }
+    .toast.warn { border-color: var(--amber); color: #fcd34d; }
+    .toast.err { border-color: var(--rose); color: #fda4af; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="brand-icon">🏰</div>
+        <div>
+          <h1>Rüzgar ve Eymen'in Malikanesi</h1>
+          <p>60 saniyelik sesli fotoğraf tahmin VS · Kategorini seç, arkadaşınla yarış</p>
+        </div>
+      </div>
+      <div class="row">
+        <span class="muted" id="matchCatInfo"></span>
+      </div>
+    </header>
+
+    <!-- LOBİ EKRANI -->
+    <section id="homeScreen">
+      <div class="lobby-grid">
+        <!-- Nickname -->
+        <div class="panel">
+          <h2 style="font-size:1rem;font-weight:800;">Senin Nickname'in</h2>
+          <div style="margin-top:12px;">
+            <label class="label" for="myNickInput">Oyunda görünecek adın</label>
+            <input id="myNickInput" class="input" type="text" maxlength="18" value="Oyuncu" placeholder="Nickname'ini yaz..." />
+          </div>
+          <p class="muted" style="margin-top:12px;">
+            Oda kurduğunda veya bir odaya katıldığında arkadaşın senin bu adını görecek. Her oyuncu <strong>60 saniye (1:00)</strong> ile başlar.
+          </p>
+        </div>
+
+        <!-- Oda Kur / Odaya Katıl -->
+        <div class="panel">
+          <div class="tabs">
+            <button type="button" class="tab-btn active" id="tabCreateBtn" onclick="switchRoomTab('create')">Oda Kur</button>
+            <button type="button" class="tab-btn" id="tabJoinBtn" onclick="switchRoomTab('join')">Odaya Katıl</button>
+          </div>
+
+          <div id="roomCreatePane">
+            <div class="room-code-box" id="roomCodeBox">-----</div>
+            <div class="row">
+              <button type="button" class="btn btn-sm btn-emerald" id="createRoomActionBtn" onclick="openRoomAndWait()">🚪 Odayı Kur & Bekle</button>
+              <button type="button" class="btn btn-sm" onclick="createNewRoom()">🔄 Yeni Kod</button>
+              <button type="button" class="btn btn-sm btn-primary" onclick="copyRoomLink()">📋 Bağlantıyı Kopyala</button>
+            </div>
+            <p class="muted" id="createStatusText" style="margin-top:8px;">"Odayı Kur & Bekle" butonuna tıkla; biri kodu girince oyun otomatik başlasın.</p>
+          </div>
+
+          <div id="roomJoinPane" class="hidden">
+            <label class="label" for="joinCodeInput">5 Haneli Oda Kodu</label>
+            <div class="row">
+              <input id="joinCodeInput" class="input" style="flex:1;text-transform:uppercase;letter-spacing:0.15em;font-weight:800;" type="text" maxlength="5" placeholder="ABC12" />
+              <button type="button" class="btn btn-emerald" onclick="joinRoomByCode()">Katıl</button>
+            </div>
+            <p class="muted" id="joinStatusText" style="margin-top:8px;">Arkadaşının oluşturduğu 5 haneli kodu gir.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kategoriler -->
+      <div class="panel">
+        <div class="cat-header">
+          <div>
+            <h2 style="font-size:1rem;font-weight:800;">Kategorileri Seç</h2>
+            <p class="muted">İstediğin kategorilere tıklayarak VS havuzunu oluştur.</p>
+          </div>
+          <div class="row">
+            <button type="button" class="btn btn-sm" onclick="selectAllCategories()">Tümünü Seç</button>
+            <button type="button" class="btn btn-sm" onclick="clearCategories()">Temizle</button>
+          </div>
+        </div>
+
+        <div class="cat-grid" id="categoryGrid"></div>
+
+        <div class="start-bar">
+          <div>
+            <div style="font-weight:800;" id="selectedSummary">8 kategori seçili</div>
+            <div class="muted" id="poolSummary">210 benzersiz öğe · Sınırsız döngü</div>
+          </div>
+          <button type="button" class="btn btn-primary" style="padding:12px 24px;font-size:1rem;" onclick="startMatch()">
+            ▶ VS Başlat (60 sn)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- OYUN EKRANI -->
+    <section id="gameScreen" class="hidden">
+      <div class="players-bar">
+        <div class="player-box active" id="p1Box">
+          <div>
+            <div class="player-name" id="p1Name">Oyuncu</div>
+            <div class="player-score">Skor: <span id="p1Score">0</span></div>
+          </div>
+          <div class="player-time" id="p1Time">60</div>
+        </div>
+        <div class="vs-badge">VS</div>
+        <div class="player-box" id="p2Box">
+          <div>
+            <div class="player-name" id="p2Name">Rakip</div>
+            <div class="player-score">Skor: <span id="p2Score">0</span></div>
+          </div>
+          <div class="player-time" id="p2Time">60</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="photo-stage" id="photoStage">
+          <span class="cat-pill" id="cardCategoryBadge">Kategori</span>
+          <div id="cardMedia">Yükleniyor…</div>
+        </div>
+
+        <div class="guess-form">
+          <input id="guessInput" class="input" type="text" placeholder="Tahminini yaz veya mikrofonu aç..." autocomplete="off" onkeydown="if(event.key==='Enter'){handleTextGuess(event);}" />
+          <button type="button" class="btn btn-emerald" onclick="handleTextGuess(event)">Gönder</button>
+          <button type="button" class="btn btn-amber" onclick="passCard()">PAS</button>
+          <button type="button" class="btn" id="micBtn" onclick="toggleMic(event)">🎤 Mikrofonu Aç</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="endGameEarly()">Çık</button>
+        </div>
+
+        <div class="mic-status">
+          <span id="micStatusText">Mikrofon kapalı. <strong>PAS</strong> yalnızca butona tıklayarak çalışır.</span>
+          <span id="lastHeardText"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SONUÇ EKRANI -->
+    <section id="resultScreen" class="hidden">
+      <div class="panel" style="text-align:center;padding:36px 20px;">
+        <div style="font-size:3rem;margin-bottom:8px;">🏆</div>
+        <h2 id="winnerTitle" style="font-size:1.6rem;font-weight:900;margin-bottom:8px;">Oyun Bitti!</h2>
+        <p id="finalScoreText" class="muted" style="font-size:1.05rem;margin-bottom:24px;"></p>
+        <div class="row" style="justify-content:center;">
+          <button type="button" class="btn btn-primary" onclick="startMatch()">🔁 Rövanş</button>
+          <button type="button" class="btn" onclick="goHome()">🏠 Ana Menü</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const START_SECONDS = 60;
+
+    const CATEGORIES = [
+      {
+        id: 'araba', name: 'Araba Markaları & Logoları', emoji: '🚗',
+        items: [
+          { name: 'Ferrari', domain: 'ferrari.com', wiki: 'Ferrari', aliases: ['ferrari'] },
+          { name: 'Mercedes-Benz', domain: 'mercedes-benz.com', wiki: 'Mercedes-Benz', aliases: ['mercedes', 'mercedes benz'] },
+          { name: 'BMW', domain: 'bmw.com', wiki: 'BMW', aliases: ['bmw', 'bemeve'] },
+          { name: 'Audi', domain: 'audi.com', wiki: 'Audi', aliases: ['audi'] },
+          { name: 'Porsche', domain: 'porsche.com', wiki: 'Porsche', aliases: ['porsche', 'pors', 'porse'] },
+          { name: 'Toyota', domain: 'toyota.com', wiki: 'Toyota', aliases: ['toyota'] },
+          { name: 'Ford', domain: 'ford.com', wiki: 'Ford', aliases: ['ford'] },
+          { name: 'Volkswagen', domain: 'vw.com', wiki: 'Volkswagen', aliases: ['volkswagen', 'vw', 'vosvagen'] },
+          { name: 'Renault', domain: 'renault.com', wiki: 'Renault', aliases: ['renault', 'reno'] },
+          { name: 'Fiat', domain: 'fiat.com', wiki: 'Fiat', aliases: ['fiat'] },
+          { name: 'Hyundai', domain: 'hyundai.com', wiki: 'Hyundai', aliases: ['hyundai', 'hunday'] },
+          { name: 'Volvo', domain: 'volvo.com', wiki: 'Volvo', aliases: ['volvo'] },
+          { name: 'Tesla', domain: 'tesla.com', wiki: 'Tesla', aliases: ['tesla'] },
+          { name: 'Lamborghini', domain: 'lamborghini.com', wiki: 'Lamborghini', aliases: ['lamborghini', 'lamborgini'] },
+          { name: 'Togg', domain: 'togg.com.tr', wiki: 'Togg', aliases: ['togg', 'tog'] },
+          { name: 'Peugeot', domain: 'peugeot.com', wiki: 'Peugeot', aliases: ['peugeot', 'pejo'] },
+          { name: 'Honda', domain: 'honda.com', wiki: 'Honda', aliases: ['honda'] },
+          { name: 'Nissan', domain: 'nissan.com', wiki: 'Nissan', aliases: ['nissan'] },
+          { name: 'Mazda', domain: 'mazda.com', wiki: 'Mazda', aliases: ['mazda'] },
+          { name: 'Subaru', domain: 'subaru.com', wiki: 'Subaru', aliases: ['subaru'] },
+          { name: 'Skoda', domain: 'skoda-auto.com', wiki: 'Škoda_Auto', aliases: ['skoda'] },
+          { name: 'Kia', domain: 'kia.com', wiki: 'Kia', aliases: ['kia'] },
+          { name: 'Opel', domain: 'opel.com', wiki: 'Opel', aliases: ['opel'] },
+          { name: 'Alfa Romeo', domain: 'alfaromeo.com', wiki: 'Alfa_Romeo', aliases: ['alfa romeo', 'alfa'] },
+          { name: 'Maserati', domain: 'maserati.com', wiki: 'Maserati', aliases: ['maserati'] },
+          { name: 'Bugatti', domain: 'bugatti.com', wiki: 'Bugatti', aliases: ['bugatti'] },
+          { name: 'Bentley', domain: 'bentleymotors.com', wiki: 'Bentley', aliases: ['bentley'] },
+          { name: 'Rolls-Royce', domain: 'rolls-roycemotorcars.com', wiki: 'Rolls-Royce', aliases: ['rolls royce', 'rols roys'] },
+          { name: 'Aston Martin', domain: 'astonmartin.com', wiki: 'Aston_Martin', aliases: ['aston martin'] },
+          { name: 'McLaren', domain: 'mclaren.com', wiki: 'McLaren', aliases: ['mclaren', 'maklaren'] },
+          { name: 'Koenigsegg', domain: 'koenigsegg.com', wiki: 'Koenigsegg', aliases: ['koenigsegg', 'konigseg'] },
+          { name: 'Chevrolet', domain: 'chevrolet.com', wiki: 'Chevrolet', aliases: ['chevrolet', 'sevrole'] },
+          { name: 'Jeep', domain: 'jeep.com', wiki: 'Jeep', aliases: ['jeep', 'cip'] },
+          { name: 'Land Rover', domain: 'landrover.com', wiki: 'Land_Rover', aliases: ['land rover', 'range rover'] },
+          { name: 'Jaguar', domain: 'jaguar.com', wiki: 'Jaguar_(otomobil)', aliases: ['jaguar'] },
+          { name: 'Mini', domain: 'mini.com', wiki: 'Mini_(marka)', aliases: ['mini', 'mini cooper'] },
+          { name: 'Seat', domain: 'seat.com', wiki: 'SEAT', aliases: ['seat'] },
+          { name: 'Citroen', domain: 'citroen.com', wiki: 'Citroën', aliases: ['citroen', 'sitroen'] },
+          { name: 'Dacia', domain: 'dacia.com', wiki: 'Dacia', aliases: ['dacia', 'dasya'] },
+          { name: 'Suzuki', domain: 'suzuki.com', wiki: 'Suzuki', aliases: ['suzuki'] },
+          { name: 'Mitsubishi', domain: 'mitsubishi-motors.com', wiki: 'Mitsubishi_Motors', aliases: ['mitsubishi', 'mitsubisi'] },
+          { name: 'Lexus', domain: 'lexus.com', wiki: 'Lexus', aliases: ['lexus', 'leksus'] },
+          { name: 'Cadillac', domain: 'cadillac.com', wiki: 'Cadillac', aliases: ['cadillac', 'kadilak'] },
+          { name: 'Dodge', domain: 'dodge.com', wiki: 'Dodge', aliases: ['dodge', 'doc'] },
+          { name: 'Chrysler', domain: 'chrysler.com', wiki: 'Chrysler', aliases: ['chrysler', 'kraysler'] },
+          { name: 'Cupra', domain: 'cupraofficial.com', wiki: 'Cupra', aliases: ['cupra', 'kupra'] },
+          { name: 'BYD', domain: 'byd.com', wiki: 'BYD_Auto', aliases: ['byd'] },
+          { name: 'Chery', domain: 'cheryinternational.com', wiki: 'Chery', aliases: ['chery', 'ceri'] },
+          { name: 'MG', domain: 'mgmotor.eu', wiki: 'MG_Cars', aliases: ['mg'] },
+          { name: 'Pagani', domain: 'pagani.com', wiki: 'Pagani', aliases: ['pagani'] }
+        ]
+      },
+      {
+        id: 'bayraklar', name: 'Ülke Bayrakları', emoji: '🏳️',
+        items: [
+          { name: 'Türkiye', flag: 'tr', aliases: ['turkiye', 'turkey'] },
+          { name: 'Almanya', flag: 'de', aliases: ['almanya', 'germany'] },
+          { name: 'Fransa', flag: 'fr', aliases: ['fransa', 'france'] },
+          { name: 'İtalya', flag: 'it', aliases: ['italya', 'italy'] },
+          { name: 'İspanya', flag: 'es', aliases: ['ispanya', 'spain'] },
+          { name: 'İngiltere', flag: 'gb', aliases: ['ingiltere', 'birlesik krallik', 'uk'] },
+          { name: 'ABD', flag: 'us', aliases: ['abd', 'amerika', 'usa'] },
+          { name: 'Japonya', flag: 'jp', aliases: ['japonya', 'japan'] },
+          { name: 'Güney Kore', flag: 'kr', aliases: ['guney kore', 'kore', 'south korea'] },
+          { name: 'Çin', flag: 'cn', aliases: ['cin', 'china'] },
+          { name: 'Rusya', flag: 'ru', aliases: ['rusya', 'russia'] },
+          { name: 'Brezilya', flag: 'br', aliases: ['brezilya', 'brazil'] },
+          { name: 'Arjantin', flag: 'ar', aliases: ['arjantin', 'argentina'] },
+          { name: 'Kanada', flag: 'ca', aliases: ['kanada', 'canada'] },
+          { name: 'Avustralya', flag: 'au', aliases: ['avustralya', 'australia'] },
+          { name: 'Meksika', flag: 'mx', aliases: ['meksika', 'mexico'] },
+          { name: 'Hollanda', flag: 'nl', aliases: ['hollanda', 'netherlands'] },
+          { name: 'Belçika', flag: 'be', aliases: ['belcika', 'belgium'] },
+          { name: 'İsviçre', flag: 'ch', aliases: ['isvicre', 'switzerland'] },
+          { name: 'İsveç', flag: 'se', aliases: ['isvec', 'sweden'] },
+          { name: 'Norveç', flag: 'no', aliases: ['norvec', 'norway'] },
+          { name: 'Finlandiya', flag: 'fi', aliases: ['finlandiya', 'finland'] },
+          { name: 'Danimarka', flag: 'dk', aliases: ['danimarka', 'denmark'] },
+          { name: 'Portekiz', flag: 'pt', aliases: ['portekiz', 'portugal'] },
+          { name: 'Yunanistan', flag: 'gr', aliases: ['yunanistan', 'greece'] },
+          { name: 'Azerbaycan', flag: 'az', aliases: ['azerbaycan', 'azerbaijan'] },
+          { name: 'Mısır', flag: 'eg', aliases: ['misir', 'egypt'] },
+          { name: 'Hindistan', flag: 'in', aliases: ['hindistan', 'india'] },
+          { name: 'Endonezya', flag: 'id', aliases: ['endonezya', 'indonesia'] },
+          { name: 'Tayland', flag: 'th', aliases: ['tayland', 'thailand'] },
+          { name: 'Vietnam', flag: 'vn', aliases: ['vietnam'] },
+          { name: 'Polonya', flag: 'pl', aliases: ['polonya', 'poland'] },
+          { name: 'Ukrayna', flag: 'ua', aliases: ['ukrayna', 'ukraine'] },
+          { name: 'Avusturya', flag: 'at', aliases: ['avusturya', 'austria'] },
+          { name: 'Macaristan', flag: 'hu', aliases: ['macaristan', 'hungary'] },
+          { name: 'Çekya', flag: 'cz', aliases: ['cekya', 'cek cumhuriyeti'] },
+          { name: 'Romanya', flag: 'ro', aliases: ['romanya', 'romania'] },
+          { name: 'Bulgaristan', flag: 'bg', aliases: ['bulgaristan', 'bulgaria'] },
+          { name: 'Sırbistan', flag: 'rs', aliases: ['sirbistan', 'serbia'] },
+          { name: 'Hırvatistan', flag: 'hr', aliases: ['hirvatistan', 'croatia'] },
+          { name: 'İrlanda', flag: 'ie', aliases: ['irlanda', 'ireland'] },
+          { name: 'İzlanda', flag: 'is', aliases: ['izlanda', 'iceland'] },
+          { name: 'Güney Afrika', flag: 'za', aliases: ['guney afrika', 'south africa'] },
+          { name: 'Fas', flag: 'ma', aliases: ['fas', 'morocco'] },
+          { name: 'Cezayir', flag: 'dz', aliases: ['cezayir', 'algeria'] },
+          { name: 'Tunus', flag: 'tn', aliases: ['tunus', 'tunisia'] },
+          { name: 'Suudi Arabistan', flag: 'sa', aliases: ['suudi arabistan', 'arabistan'] },
+          { name: 'Birleşik Arap Emirlikleri', flag: 'ae', aliases: ['bae', 'birlesik arap emirlikleri', 'dubai'] },
+          { name: 'Katar', flag: 'qa', aliases: ['katar', 'qatar'] },
+          { name: 'İran', flag: 'ir', aliases: ['iran'] },
+          { name: 'Pakistan', flag: 'pk', aliases: ['pakistan'] },
+          { name: 'Kazakistan', flag: 'kz', aliases: ['kazakistan', 'kazakhstan'] },
+          { name: 'Özbekistan', flag: 'uz', aliases: ['ozbekistan', 'uzbekistan'] },
+          { name: 'Gürcistan', flag: 'ge', aliases: ['gurcistan', 'georgia'] },
+          { name: 'Kolombiya', flag: 'co', aliases: ['kolombiya', 'colombia'] },
+          { name: 'Şili', flag: 'cl', aliases: ['sili', 'chile'] },
+          { name: 'Peru', flag: 'pe', aliases: ['peru'] },
+          { name: 'Uruguay', flag: 'uy', aliases: ['uruguay'] },
+          { name: 'Küba', flag: 'cu', aliases: ['kuba', 'cuba'] },
+          { name: 'Jamaika', flag: 'jm', aliases: ['jamaika', 'jamaica'] },
+          { name: 'Nijerya', flag: 'ng', aliases: ['nijerya', 'nigeria'] },
+          { name: 'Kenya', flag: 'ke', aliases: ['kenya'] },
+          { name: 'Yeni Zelanda', flag: 'nz', aliases: ['yeni zelanda', 'new zealand'] },
+          { name: 'Malezya', flag: 'my', aliases: ['malezya', 'malaysia'] },
+          { name: 'Singapur', flag: 'sg', aliases: ['singapur', 'singapore'] }
+        ]
+      },
+      {
+        id: 'sinema', name: 'Sinema & Filmler', emoji: '🎬',
+        items: [
+          { name: 'Dövüş Kulübü', wiki: 'Dövüş_Kulübü', aliases: ['fight club', 'dovus kulubu'] },
+          { name: 'Yüzüklerin Efendisi', wiki: 'Yüzüklerin_Efendisi', aliases: ['yuzuklerin efendisi', 'lotr'] },
+          { name: 'Harry Potter', wiki: 'Harry_Potter', aliases: ['harry potter', 'heri potir'] },
+          { name: 'Başlangıç', wiki: 'Başlangıç_(film)', aliases: ['inception', 'baslangic'] },
+          { name: 'Baba', wiki: 'Baba_(film,_1972)', aliases: ['baba', 'godfather'] },
+          { name: 'Matrix', wiki: 'Matrix_(film)', aliases: ['matrix'] },
+          { name: 'Titanik', wiki: 'Titanik_(film,_1997)', aliases: ['titanik', 'titanic'] },
+          { name: 'Yıldızlararası', wiki: 'Yıldızlararası', aliases: ['interstellar', 'yildizlararasi'] },
+          { name: 'Gladyatör', wiki: 'Gladyatör_(film,_2000)', aliases: ['gladyator', 'gladiator'] },
+          { name: 'Esaretin Bedeli', wiki: 'Esaretin_Bedeli', aliases: ['esaretin bedeli', 'shawshank'] },
+          { name: 'Avatar', wiki: 'Avatar_(film)', aliases: ['avatar'] },
+          { name: 'Ucuz Roman', wiki: 'Ucuz_Roman', aliases: ['pulp fiction', 'ucuz roman'] },
+          { name: 'Forrest Gump', wiki: 'Forrest_Gump', aliases: ['forrest gump'] },
+          { name: 'Breaking Bad', wiki: 'Breaking_Bad', aliases: ['breaking bad'] },
+          { name: 'Game of Thrones', wiki: 'Game_of_Thrones', aliases: ['game of thrones', 'taht oyunlari'] },
+          { name: 'Peaky Blinders', wiki: 'Peaky_Blinders', aliases: ['peaky blinders'] },
+          { name: 'Kurtlar Vadisi', wiki: 'Kurtlar_Vadisi', aliases: ['kurtlar vadisi'] },
+          { name: 'Hababam Sınıfı', wiki: 'Hababam_Sınıfı', aliases: ['hababam sinifi', 'hababam'] },
+          { name: 'John Wick', wiki: 'John_Wick', aliases: ['john wick', 'con vik'] },
+          { name: 'Star Wars', wiki: 'Yıldız_Savaşları', aliases: ['star wars', 'yildiz savaslari'] },
+          { name: 'Karayip Korsanları', wiki: 'Karayip_Korsanları', aliases: ['karayip korsanlari', 'jack sparrow'] },
+          { name: 'Terminatör', wiki: 'Terminatör_(film)', aliases: ['terminator'] },
+          { name: 'Jurassic Park', wiki: 'Jurassic_Park', aliases: ['jurassic park'] },
+          { name: 'Yedi', wiki: 'Yedi_(film)', aliases: ['se7en', 'seven', 'yedi'] },
+          { name: 'Zindan Adası', wiki: 'Zindan_Adası', aliases: ['shutter island', 'zindan adasi'] },
+          { name: 'Akıl Oyunları', wiki: 'Akıl_Oyunları', aliases: ['a beautiful mind', 'akil oyunlari'] },
+          { name: 'Yeşil Yol', wiki: 'Yeşil_Yol', aliases: ['green mile', 'yesil yol'] },
+          { name: 'Piyanist', wiki: 'Piyanist_(film)', aliases: ['pianist', 'piyanist'] },
+          { name: 'Schindler\'in Listesi', wiki: 'Schindler%27in_Listesi', aliases: ['schindler', 'schindlerin listesi'] },
+          { name: 'Sıkı Dostlar', wiki: 'Sıkı_Dostlar', aliases: ['goodfellas', 'siki dostlar'] },
+          { name: 'Yaralı Yüz', wiki: 'Yaralı_Yüz_(film,_1983)', aliases: ['scarface', 'yarali yuz'] },
+          { name: 'Sevginin Gücü', wiki: 'Sevginin_Gücü', aliases: ['leon', 'sevginin gucu'] },
+          { name: 'Kuzuların Sessizliği', wiki: 'Kuzuların_Sessizliği', aliases: ['kuzularin sessizligi', 'hannibal'] },
+          { name: 'Prestij', wiki: 'Prestij_(film)', aliases: ['prestige', 'prestij'] },
+          { name: 'Akıl Defteri', wiki: 'Akıl_Defteri', aliases: ['memento', 'akil defteri'] },
+          { name: 'Whiplash', wiki: 'Whiplash', aliases: ['whiplash'] },
+          { name: 'Parazit', wiki: 'Parazit_(film,_2019)', aliases: ['parasite', 'parazit'] },
+          { name: 'Oppenheimer', wiki: 'Oppenheimer_(film)', aliases: ['oppenheimer'] },
+          { name: 'Dune', wiki: 'Dune:_Çöl_Gezegeni', aliases: ['dune'] },
+          { name: 'Mad Max', wiki: 'Çılgın_Max:_Öfkeli_Yollar', aliases: ['mad max', 'cilgin max'] },
+          { name: 'Geleceğe Dönüş', wiki: 'Geleceğe_Dönüş', aliases: ['back to the future', 'gelecege donus'] },
+          { name: 'Rocky', wiki: 'Rocky', aliases: ['rocky'] },
+          { name: 'Rambo', wiki: 'Rambo:_İlk_Kan', aliases: ['rambo'] },
+          { name: 'Er Ryan\'ı Kurtarmak', wiki: 'Er_Ryan%27ı_Kurtarmak', aliases: ['er ryani kurtarmak', 'saving private ryan'] },
+          { name: 'Soysuzlar Çetesi', wiki: 'Soysuzlar_Çetesi', aliases: ['inglourious basterds', 'soysuzlar cetesi'] },
+          { name: 'Zincirsiz', wiki: 'Zincirsiz_(film)', aliases: ['django', 'zincirsiz'] },
+          { name: 'Eşkıya', wiki: 'Eşkıya_(film)', aliases: ['eskiya'] },
+          { name: 'Tosun Paşa', wiki: 'Tosun_Paşa', aliases: ['tosun pasa'] },
+          { name: 'Süt Kardeşler', wiki: 'Süt_Kardeşler', aliases: ['sut kardesler'] },
+          { name: 'Vizontele', wiki: 'Vizontele', aliases: ['vizontele'] }
+        ]
+      },
+      {
+        id: 'esyalar', name: 'Günlük Eşyalar', emoji: '📱',
+        items: [
+          { name: 'Telefon', wiki: 'Akıllı_telefon', aliases: ['telefon', 'cep telefonu', 'akilli telefon'] },
+          { name: 'Bilgisayar', wiki: 'Bilgisayar', aliases: ['bilgisayar', 'laptop'] },
+          { name: 'Saat', wiki: 'Saat', aliases: ['saat', 'kol saati'] },
+          { name: 'Gözlük', wiki: 'Gözlük', aliases: ['gozluk'] },
+          { name: 'Kitap', wiki: 'Kitap', aliases: ['kitap'] },
+          { name: 'Kalem', wiki: 'Kalem', aliases: ['kalem'] },
+          { name: 'Masa', wiki: 'Masa', aliases: ['masa'] },
+          { name: 'Sandalye', wiki: 'Sandalye', aliases: ['sandalye'] },
+          { name: 'Anahtar', wiki: 'Anahtar', aliases: ['anahtar'] },
+          { name: 'Şemsiye', wiki: 'Şemsiye', aliases: ['semsiye'] },
+          { name: 'Kulaklık', wiki: 'Kulaklık', aliases: ['kulaklik'] },
+          { name: 'Klavye', wiki: 'Bilgisayar_klavyesi', aliases: ['klavye'] },
+          { name: 'Fare', wiki: 'Bilgisayar_faresi', aliases: ['fare', 'mouse'] },
+          { name: 'Ayna', wiki: 'Ayna', aliases: ['ayna'] },
+          { name: 'Cüzdan', wiki: 'Cüzdan', aliases: ['cuzdan'] },
+          { name: 'Çanta', wiki: 'Çanta', aliases: ['canta', 'sirt cantasi'] },
+          { name: 'Lamba', wiki: 'Lamba', aliases: ['lamba', 'ampul'] },
+          { name: 'Makas', wiki: 'Makas', aliases: ['makas'] },
+          { name: 'Tarak', wiki: 'Tarak', aliases: ['tarak'] },
+          { name: 'Bardak', wiki: 'Bardak', aliases: ['bardak'] },
+          { name: 'Koltuk', wiki: 'Koltuk', aliases: ['koltuk'] },
+          { name: 'Yastık', wiki: 'Yastık', aliases: ['yastik'] },
+          { name: 'Battaniye', wiki: 'Battaniye', aliases: ['battaniye'] },
+          { name: 'Mikrodalga', wiki: 'Mikrodalga_fırın', aliases: ['mikrodalga'] },
+          { name: 'Buzdolabı', wiki: 'Buzdolabı', aliases: ['buzdolabi'] },
+          { name: 'Çaydanlık', wiki: 'Çaydanlık', aliases: ['caydanlik'] },
+          { name: 'Tencere', wiki: 'Tencere', aliases: ['tencere'] },
+          { name: 'Tava', wiki: 'Tava', aliases: ['tava'] },
+          { name: 'Çatal', wiki: 'Çatal', aliases: ['catal'] },
+          { name: 'Kaşık', wiki: 'Kaşık', aliases: ['kasik'] },
+          { name: 'Bıçak', wiki: 'Bıçak', aliases: ['bicak'] },
+          { name: 'Tabak', wiki: 'Tabak', aliases: ['tabak'] },
+          { name: 'Süpürge', wiki: 'Elektrikli_süpürge', aliases: ['supurge', 'elektrikli supurge'] },
+          { name: 'Ütü', wiki: 'Ütü', aliases: ['utu'] },
+          { name: 'Çamaşır Makinesi', wiki: 'Çamaşır_makinesi', aliases: ['camasir makinesi'] },
+          { name: 'Bulaşık Makinesi', wiki: 'Bulaşık_makinesi', aliases: ['bulasik makinesi'] },
+          { name: 'Televizyon', wiki: 'Televizyon', aliases: ['televizyon', 'tv'] },
+          { name: 'Kumanda', wiki: 'Uzaktan_kumanda', aliases: ['kumanda', 'uzaktan kumanda'] },
+          { name: 'Havlu', wiki: 'Havlu', aliases: ['havlu'] },
+          { name: 'Diş Fırçası', wiki: 'Diş_fırçası', aliases: ['dis fircasi'] },
+          { name: 'Sabun', wiki: 'Sabun', aliases: ['sabun'] },
+          { name: 'Şampuan', wiki: 'Şampuan', aliases: ['sampuan'] },
+          { name: 'Tırnak Makası', wiki: 'Tırnak_makası', aliases: ['tirnak makasi'] },
+          { name: 'Fön Makinesi', wiki: 'Saç_kurutma_makinesi', aliases: ['fon makinesi', 'sac kurutma makinesi'] },
+          { name: 'Terlik', wiki: 'Terlik', aliases: ['terlik'] },
+          { name: 'Çorap', wiki: 'Çorap', aliases: ['corap'] },
+          { name: 'Şapka', wiki: 'Şapka', aliases: ['sapka'] },
+          { name: 'Eldiven', wiki: 'Eldiven', aliases: ['eldiven'] },
+          { name: 'Kemer', wiki: 'Kemer_(giysi)', aliases: ['kemer'] },
+          { name: 'Priz', wiki: 'Elektrik_prizi', aliases: ['priz'] },
+          { name: 'Ampul', wiki: 'Ampul', aliases: ['ampul'] },
+          { name: 'Pil', wiki: 'Pil', aliases: ['pil'] },
+          { name: 'Termos', wiki: 'Termos', aliases: ['termos'] },
+          { name: 'Matara', wiki: 'Matara', aliases: ['matara'] },
+          { name: 'Cetvel', wiki: 'Cetvel', aliases: ['cetvel'] },
+          { name: 'Silgi', wiki: 'Silgi', aliases: ['silgi'] },
+          { name: 'Zımba', wiki: 'Zımba', aliases: ['zimba'] },
+          { name: 'Bant', wiki: 'Yapışkan_bant', aliases: ['bant', 'koli bandi'] },
+          { name: 'Kilit', wiki: 'Kilit', aliases: ['kilit', 'asma kilit'] },
+          { name: 'Çekiç', wiki: 'Çekiç', aliases: ['cekic'] },
+          { name: 'Tornavida', wiki: 'Tornavida', aliases: ['tornavida'] },
+          { name: 'Pense', wiki: 'Pense', aliases: ['pense'] },
+          { name: 'İngiliz Anahtarı', wiki: 'İngiliz_anahtarı', aliases: ['ingiliz anahtari'] }
+        ]
+      },
+      {
+        id: 'oyunlar', name: 'Video Oyunları & Karakterleri', emoji: '🎮',
+        items: [
+          { name: 'Minecraft', wiki: 'Minecraft', aliases: ['minecraft', 'maynkraft'] },
+          { name: 'GTA 5', wiki: 'Grand_Theft_Auto_V', aliases: ['gta', 'gta 5', 'gta v', 'grand theft auto'] },
+          { name: 'Counter-Strike', wiki: 'Counter-Strike', aliases: ['cs', 'csgo', 'cs2', 'counter strike'] },
+          { name: 'Valorant', wiki: 'Valorant', aliases: ['valorant'] },
+          { name: 'League of Legends', wiki: 'League_of_Legends', aliases: ['lol', 'league of legends'] },
+          { name: 'Fortnite', wiki: 'Fortnite', aliases: ['fortnite'] },
+          { name: 'PUBG', wiki: 'PUBG:_Battlegrounds', aliases: ['pubg', 'pabci'] },
+          { name: 'Red Dead Redemption 2', wiki: 'Red_Dead_Redemption_2', aliases: ['rdr2', 'rdr', 'red dead redemption'] },
+          { name: 'The Witcher 3', wiki: 'The_Witcher_3:_Wild_Hunt', aliases: ['witcher', 'witcher 3', 'the witcher'] },
+          { name: 'Cyberpunk 2077', wiki: 'Cyberpunk_2077', aliases: ['cyberpunk', 'cyberpunk 2077'] },
+          { name: 'God of War', wiki: 'God_of_War_(2018_video_oyunu)', aliases: ['god of war', 'kratos'] },
+          { name: 'The Last of Us', wiki: 'The_Last_of_Us', aliases: ['last of us', 'tlou'] },
+          { name: 'Elden Ring', wiki: 'Elden_Ring', aliases: ['elden ring'] },
+          { name: 'Skyrim', wiki: 'The_Elder_Scrolls_V:_Skyrim', aliases: ['skyrim'] },
+          { name: 'Roblox', wiki: 'Roblox', aliases: ['roblox'] },
+          { name: 'Brawl Stars', wiki: 'Brawl_Stars', aliases: ['brawl stars'] },
+          { name: 'Clash Royale', wiki: 'Clash_Royale', aliases: ['clash royale'] },
+          { name: 'Clash of Clans', wiki: 'Clash_of_Clans', aliases: ['clash of clans'] },
+          { name: 'Among Us', wiki: 'Among_Us', aliases: ['among us'] },
+          { name: 'FIFA', wiki: 'FIFA_(video_oyunu_serisi)', aliases: ['fifa', 'ea fc', 'fc 24'] },
+          { name: 'Super Mario', wiki: 'Super_Mario', aliases: ['mario', 'super mario'] },
+          { name: 'Pac-Man', wiki: 'Pac-Man', aliases: ['pacman', 'pac man'] },
+          { name: 'Tetris', wiki: 'Tetris', aliases: ['tetris'] },
+          { name: 'Sonic', wiki: 'Sonic_the_Hedgehog', aliases: ['sonic', 'sonik'] },
+          { name: 'Call of Duty', wiki: 'Call_of_Duty', aliases: ['cod', 'call of duty'] },
+          { name: 'Resident Evil', wiki: 'Resident_Evil', aliases: ['resident evil'] },
+          { name: 'Portal', wiki: 'Portal_(video_oyunu)', aliases: ['portal'] },
+          { name: 'Half-Life', wiki: 'Half-Life', aliases: ['half life', 'gordon freeman'] },
+          { name: 'Rocket League', wiki: 'Rocket_League', aliases: ['rocket league'] },
+          { name: 'Fall Guys', wiki: 'Fall_Guys', aliases: ['fall guys'] },
+          { name: 'Lara Croft', wiki: 'Lara_Croft', aliases: ['lara croft', 'tomb raider'] },
+          { name: 'Kratos', wiki: 'Kratos_(God_of_War)', aliases: ['kratos', 'god of war'] },
+          { name: 'Arthur Morgan', wiki: 'Arthur_Morgan', aliases: ['arthur morgan', 'rdr2'] },
+          { name: 'Geralt', wiki: 'Geralt_of_Rivia', aliases: ['geralt', 'rivyali geralt', 'witcher'] },
+          { name: 'Master Chief', wiki: 'Master_Chief_(Halo)', aliases: ['master chief', 'halo'] },
+          { name: 'CJ', wiki: 'Carl_Johnson_(Grand_Theft_Auto)', aliases: ['cj', 'carl johnson', 'san andreas'] },
+          { name: 'Ezio Auditore', wiki: 'Ezio_Auditore_da_Firenze', aliases: ['ezio', 'ezio auditore', 'assassins creed'] },
+          { name: 'Sub-Zero', wiki: 'Sub-Zero_(Mortal_Kombat)', aliases: ['sub zero', 'subzero', 'mortal kombat'] },
+          { name: 'Scorpion', wiki: 'Scorpion_(Mortal_Kombat)', aliases: ['scorpion', 'mortal kombat'] },
+          { name: 'Solid Snake', wiki: 'Solid_Snake', aliases: ['solid snake', 'snake', 'metal gear'] },
+          { name: 'Ellie', wiki: 'Ellie_(The_Last_of_Us)', aliases: ['ellie', 'last of us'] },
+          { name: 'Joel', wiki: 'Joel_(The_Last_of_Us)', aliases: ['joel', 'last of us'] },
+          { name: 'Link', wiki: 'Link_(The_Legend_of_Zelda)', aliases: ['link', 'zelda'] },
+          { name: 'Pikachu', wiki: 'Pikachu', aliases: ['pikachu', 'pikacu', 'pokemon'] },
+          { name: 'Steve', wiki: 'Steve_(Minecraft)', aliases: ['steve', 'minecraft'] },
+          { name: 'Creeper', wiki: 'Creeper_(Minecraft)', aliases: ['creeper', 'kripir', 'minecraft'] },
+          { name: 'Trevor Philips', wiki: 'Trevor_Philips', aliases: ['trevor', 'trevor philips', 'gta 5'] },
+          { name: 'Leon Kennedy', wiki: 'Leon_S._Kennedy', aliases: ['leon', 'leon kennedy', 'resident evil'] },
+          { name: 'Ryu', wiki: 'Ryu_(Street_Fighter)', aliases: ['ryu', 'street fighter'] },
+          { name: 'Agent 47', wiki: 'Agent_47', aliases: ['agent 47', 'ajan 47', 'hitman'] }
+        ]
+      },
+      {
+        id: 'diller', name: 'Diller & Alfabeler', emoji: '🔤',
+        items: [
+          { name: 'Tayca', wiki: 'Tayca', sample: 'สวัสดี ภาษาไทย', aliases: ['tayca', 'tayland dili', 'tayland', 'thai'] },
+          { name: 'Japonca', wiki: 'Japonca', sample: 'こんにちは 日本語', aliases: ['japonca', 'japon', 'japanese'] },
+          { name: 'Korece', wiki: 'Korece', sample: '안녕하세요 한국어', aliases: ['korece', 'kore', 'korean', 'hangul'] },
+          { name: 'Çince', wiki: 'Çince', sample: '你好 中文', aliases: ['cince', 'cin', 'chinese', 'mandarin'] },
+          { name: 'Arapça', wiki: 'Arapça', sample: 'مرحبا العربية', aliases: ['arapca', 'arap', 'arabic'] },
+          { name: 'Rusça', wiki: 'Rusça', sample: 'Привет Кириллица', aliases: ['rusca', 'rus', 'kiril', 'russian'] },
+          { name: 'Yunanca', wiki: 'Yunanca', sample: 'Γειά σου Ελληνικά', aliases: ['yunanca', 'yunan', 'greek'] },
+          { name: 'Hintçe', wiki: 'Hintçe', sample: 'नमस्ते हिन्दी', aliases: ['hintce', 'hint', 'hindi', 'devanagari'] },
+          { name: 'İbranice', wiki: 'İbranice', sample: 'שלום עברית', aliases: ['ibranice', 'israil', 'hebrew'] },
+          { name: 'Gürcüce', wiki: 'Gürcüce', sample: 'გამარჯობა ქართული', aliases: ['gurcuce', 'gurcistan', 'georgian'] },
+          { name: 'Ermenice', wiki: 'Ermenice', sample: 'Բարև Հայերեն', aliases: ['ermenice', 'ermeni', 'armenian'] },
+          { name: 'Farsça', wiki: 'Farsça', sample: 'سلام فارسی', aliases: ['farsca', 'iran', 'persian'] },
+          { name: 'Ukraynaca', wiki: 'Ukraynaca', sample: 'Привіт Українська', aliases: ['ukraynaca', 'ukrayna', 'ukrainian'] },
+          { name: 'Bengalce', wiki: 'Bengalce', sample: 'নমস্কার বাংলা', aliases: ['bengalce', 'banglades', 'bengali'] },
+          { name: 'Amharca', wiki: 'Amharca', sample: 'ሰላም አማርኛ', aliases: ['amharca', 'etiyopya', 'amharic'] },
+          { name: 'Vietnamca', wiki: 'Vietnamca', sample: 'Xin chào Tiếng Việt', aliases: ['vietnamca', 'vietnam', 'vietnamese'] },
+          { name: 'Lehçe', wiki: 'Lehçe', sample: 'Cześć Język polski', aliases: ['lehce', 'polonya', 'polish'] },
+          { name: 'Macarca', wiki: 'Macarca', sample: 'Szia Magyar nyelv', aliases: ['macarca', 'macaristan', 'hungarian'] },
+          { name: 'Urduca', wiki: 'Urduca', sample: 'سلام اردو', aliases: ['urduca', 'pakistan', 'urdu'] },
+          { name: 'Tamilce', wiki: 'Tamilce', sample: 'வணக்கம் தமிழ்', aliases: ['tamilce', 'tamil'] },
+          { name: 'Kazakça', wiki: 'Kazakça', sample: 'Сәлем Қазақ тілі', aliases: ['kazakca', 'kazakistan', 'kazakh'] },
+          { name: 'Moğolca', wiki: 'Moğolca', sample: 'Сайн байна уу Монгол', aliases: ['mogolca', 'mogolistan', 'mongolian'] },
+          { name: 'Khmerce', wiki: 'Khmerce', sample: 'សួស្តី ភាសាខ្មែរ', aliases: ['khmerce', 'kambocya', 'khmer'] },
+          { name: 'Tibetçe', wiki: 'Tibetçe', sample: 'བཀྲ་ཤིས་བདེ་ལེགས།', aliases: ['tibetce', 'tibet', 'tibetan'] },
+          { name: 'Birmanca', wiki: 'Birmanca', sample: 'မင်္ဂလာပါ မြန်မာဘာသာ', aliases: ['birmanca', 'myanmar', 'burmese'] },
+          { name: 'Laoca', wiki: 'Laoca', sample: 'ສະບາຍດີ ພາສາລາວ', aliases: ['laoca', 'laos', 'lao'] },
+          { name: 'Bulgarca', wiki: 'Bulgarca', sample: 'Здравей Български', aliases: ['bulgarca', 'bulgaristan', 'bulgarian'] },
+          { name: 'Sırpça', wiki: 'Sırpça', sample: 'Здраво Српски', aliases: ['sirpca', 'sirbistan', 'serbian'] },
+          { name: 'Svahili', wiki: 'Svahili', sample: 'Habari Kiswahili', aliases: ['svahili', 'swahili'] },
+          { name: 'Malayalam', wiki: 'Malayalam', sample: 'നമസ്കാരം മലയാളം', aliases: ['malayalam'] }
+        ]
+      },
+      {
+        id: 'islemler', name: 'İşlemler (Dört İşlem)', emoji: '➕',
+        items: (() => {
+          const list = [];
+          const seen = new Set();
+          const pushOp = (sample, ans) => {
+            if (seen.has(sample)) return;
+            seen.add(sample);
+            list.push({ name: String(ans), sample: sample + ' = ?', aliases: [String(ans)] });
+          };
+          // 1) İki haneli kolay toplama (10-49 + 10-49) -> 60 soru
+          for (let a = 10; a <= 49 && list.length < 60; a += 2) {
+            for (let b = 10; b <= 49 && list.length < 60; b += 7) {
+              pushOp(`${a} + ${b}`, a + b);
+            }
+          }
+          // 2) İki haneli kolay çıkarma (20-99 - 10-49, sonuç >= 10) -> +60 soru
+          for (let a = 98; a >= 30 && list.length < 120; a -= 3) {
+            for (let b = 11; b <= 45 && list.length < 120; b += 8) {
+              if (a - b >= 10) pushOp(`${a} - ${b}`, a - b);
+            }
+          }
+          // 3) İki haneli tam bölünen bölme (bölünen 10-99, bölen 10-49) -> +40 soru
+          for (let b = 10; b <= 45 && list.length < 160; b++) {
+            for (let q = 2; q <= 9 && list.length < 160; q++) {
+              const a = b * q;
+              if (a >= 10 && a <= 99) pushOp(`${a} ÷ ${b}`, q);
+            }
+          }
+          // 4) İki haneli kolay çarpma (10-19 × 10-19 değil, daha rahat: 10-25 × 10-12 veya kalan tamamlama)
+          for (let a = 10; a <= 90 && list.length < 200; a += 5) {
+            for (let b = 10; b <= 40 && list.length < 200; b += 10) {
+              if (a + b <= 99) pushOp(`${a} + ${b}`, a + b);
+              else if (a - b >= 10) pushOp(`${a} - ${b}`, a - b);
+            }
+          }
+          return list;
+        })()
+      },
+      {
+        id: 'tarih', name: 'Tarihi Kişiler', emoji: '🏛️',
+        items: [
+          { name: 'Mustafa Kemal Atatürk', wiki: 'Mustafa_Kemal_Atatürk', aliases: ['ataturk', 'mustafa kemal', 'mustafa kemal ataturk', 'gazi'] },
+          { name: 'İsmet İnönü', wiki: 'İsmet_İnönü', aliases: ['ismet inonu', 'inonu'] },
+          { name: 'Fatih Sultan Mehmet', wiki: 'II._Mehmed', aliases: ['fatih', 'fatih sultan mehmet', 'ikinci mehmet', 'sultan mehmet'] },
+          { name: 'Kanuni Sultan Süleyman', wiki: 'I._Süleyman', aliases: ['kanuni', 'kanuni sultan suleyman', 'sultan suleyman', 'muhtesem suleyman'] },
+          { name: 'Yavuz Sultan Selim', wiki: 'I._Selim', aliases: ['yavuz', 'yavuz sultan selim', 'birinci selim'] },
+          { name: 'Osman Gazi', wiki: 'Osman_Gazi', aliases: ['osman gazi', 'osman bey'] },
+          { name: 'II. Abdülhamid', wiki: 'II._Abdülhamid', aliases: ['abdulhamid', 'ikinci abdulhamid', 'sultan abdulhamid', 'abdulhamit'] },
+          { name: 'Napolyon Bonapart', wiki: 'Napolyon_Bonapart', aliases: ['napolyon', 'napoleon', 'napolyon bonapart'] },
+          { name: 'Albert Einstein', wiki: 'Albert_Einstein', aliases: ['einstein', 'albert einstein', 'aynstayn'] },
+          { name: 'Nikola Tesla', wiki: 'Nikola_Tesla', aliases: ['tesla', 'nikola tesla'] },
+          { name: 'Thomas Edison', wiki: 'Thomas_Edison', aliases: ['edison', 'thomas edison'] },
+          { name: 'Marie Curie', wiki: 'Marie_Curie', aliases: ['marie curie', 'mari kuri', 'curie'] },
+          { name: 'Charles Darwin', wiki: 'Charles_Darwin', aliases: ['darwin', 'charles darwin'] },
+          { name: 'Vincent van Gogh', wiki: 'Vincent_van_Gogh', aliases: ['van gogh', 'vincent van gogh', 'van goh'] },
+          { name: 'Pablo Picasso', wiki: 'Pablo_Picasso', aliases: ['picasso', 'pikaso', 'pablo picasso'] },
+          { name: 'Frida Kahlo', wiki: 'Frida_Kahlo', aliases: ['frida', 'frida kahlo'] },
+          { name: 'Abraham Lincoln', wiki: 'Abraham_Lincoln', aliases: ['abraham lincoln', 'lincoln', 'linkoln'] },
+          { name: 'Winston Churchill', wiki: 'Winston_Churchill', aliases: ['churchill', 'winston churchill'] },
+          { name: 'Mahatma Gandhi', wiki: 'Mahatma_Gandhi', aliases: ['gandhi', 'gandi', 'mahatma gandhi'] },
+          { name: 'Nelson Mandela', wiki: 'Nelson_Mandela', aliases: ['mandela', 'nelson mandela'] }
+        ]
+      },
+      {
+        id: 'yemekler', name: 'Dünya Mutfağı & Yemekler', emoji: '🍽️',
+        items: [
+          // Türkiye'den 10 yemek (%20)
+          { name: 'Döner', wiki: 'Döner', aliases: ['doner', 'doner kebap'] },
+          { name: 'İskender Kebap', wiki: 'İskender_kebap', aliases: ['iskender', 'iskender kebap'] },
+          { name: 'Lahmacun', wiki: 'Lahmacun', aliases: ['lahmacun'] },
+          { name: 'Pide', wiki: 'Pide', aliases: ['pide', 'kiymali pide', 'kasarli pide'] },
+          { name: 'Mantı', wiki: 'Mantı', aliases: ['manti', 'kayseri mantisi'] },
+          { name: 'Baklava', wiki: 'Baklava', aliases: ['baklava', 'fistikli baklava'] },
+          { name: 'Künefe', wiki: 'Künefe', aliases: ['kunefe'] },
+          { name: 'Çiğ Köfte', wiki: 'Çiğ_köfte', aliases: ['cig kofte', 'cigkofte'] },
+          { name: 'Simit', wiki: 'Simit', aliases: ['simit'] },
+          { name: 'Menemen', wiki: 'Menemen_(yemek)', aliases: ['menemen'] },
+          // Dünya Mutfağından 40 kolay ve bilindik yemek (%80)
+          { name: 'Pizza', wiki: 'Pizza', aliases: ['pizza'] },
+          { name: 'Hamburger', wiki: 'Hamburger', aliases: ['hamburger', 'burger'] },
+          { name: 'Suşi', wiki: 'Suşi', aliases: ['susi', 'sushi'] },
+          { name: 'Ramen', wiki: 'Ramen', aliases: ['ramen'] },
+          { name: 'Taco', wiki: 'Taco', aliases: ['taco', 'tako'] },
+          { name: 'Burrito', wiki: 'Burrito', aliases: ['burrito'] },
+          { name: 'Makarna', wiki: 'Makarna', aliases: ['makarna', 'spagetti', 'spaghetti', 'pasta'] },
+          { name: 'Lazanya', wiki: 'Lazanya', aliases: ['lazanya', 'lasagna'] },
+          { name: 'Tiramisu', wiki: 'Tiramisu', aliases: ['tiramisu'] },
+          { name: 'Kruvasan', wiki: 'Kruvasan', aliases: ['kruvasan', 'croissant'] },
+          { name: 'Makaron', wiki: 'Makaron', aliases: ['makaron', 'macaron'] },
+          { name: 'Krep', wiki: 'Krep', aliases: ['krep', 'crepe'] },
+          { name: 'Waffle', wiki: 'Waffle', aliases: ['waffle', 'vafil'] },
+          { name: 'Pankek', wiki: 'Pankek', aliases: ['pankek', 'pancake'] },
+          { name: 'Donut', wiki: 'Donut', aliases: ['donut', 'doughnut'] },
+          { name: 'Cheesecake', wiki: 'Cheesecake', aliases: ['cheesecake', 'cizkek'] },
+          { name: 'Brownie', wiki: 'Brownie', aliases: ['brownie', 'brauni'] },
+          { name: 'Hot Dog', wiki: 'Sosisli_sandviç', aliases: ['hot dog', 'sosisli'] },
+          { name: 'Patates Kızartması', wiki: 'Patates_kızartması', aliases: ['patates kizartmasi', 'patates'] },
+          { name: 'Nachos', wiki: 'Nachos', aliases: ['nachos', 'nacos'] },
+          { name: 'Churros', wiki: 'Churros', aliases: ['churros', 'curos'] },
+          { name: 'Paella', wiki: 'Paella', aliases: ['paella', 'paelya'] },
+          { name: 'Falafel', wiki: 'Falafel', aliases: ['falafel'] },
+          { name: 'Humus', wiki: 'Humus', aliases: ['humus', 'hummus'] },
+          { name: 'Noodle', wiki: 'Noodle', aliases: ['noodle', 'nudil'] },
+          { name: 'Dondurma', wiki: 'Dondurma', aliases: ['dondurma', 'gelato'] },
+          { name: 'Sandviç', wiki: 'Sandviç', aliases: ['sandvic', 'sandwich'] },
+          { name: 'Tost', wiki: 'Tost', aliases: ['tost'] },
+          { name: 'Omlet', wiki: 'Omlet', aliases: ['omlet', 'omelette'] },
+          { name: 'Çorba', wiki: 'Çorba', aliases: ['corba', 'soup'] },
+          { name: 'Salata', wiki: 'Salata', aliases: ['salata', 'salad'] },
+          { name: 'Biftek', wiki: 'Biftek', aliases: ['biftek', 'steak'] },
+          { name: 'Sosis', wiki: 'Sosis', aliases: ['sosis', 'sausage'] },
+          { name: 'Baget Ekmek', wiki: 'Baget', aliases: ['baget', 'baguette', 'ekmek'] },
+          { name: 'Çikolata', wiki: 'Çikolata', aliases: ['cikolata', 'chocolate'] },
+          { name: 'Kurabiye', wiki: 'Kurabiye', aliases: ['kurabiye', 'cookie'] },
+          { name: 'Kek', wiki: 'Kek', aliases: ['kek', 'cake', 'pasta'] },
+          { name: 'Turta', wiki: 'Turta', aliases: ['turta', 'pie'] },
+          { name: 'Patlamış Mısır', wiki: 'Patlamış_mısır', aliases: ['patlamis misir', 'popcorn'] },
+          { name: 'Şnitzel', wiki: 'Şnitzel', aliases: ['snitzel', 'schnitzel'] }
+        ]
+      }
+    ];
+
+    const state = {
+      selected: CATEGORIES.map(c => c.id),
+      players: [
+        { name: 'Oyuncu', score: 0, time: START_SECONDS },
+        { name: 'Rakip', score: 0, time: START_SECONDS }
+      ],
+      turn: 0,
+      deck: [],
+      current: null,
+      active: false,
+      timer: null,
+      micActive: false,
+      recognition: null,
+      isTransitioning: false,
+      lastMatchedTranscript: ''
+    };
+
+    const imageCache = new Map();
+
+    function normalizeTr(str) {
+      return (str || '')
+        .toLowerCase()
+        .replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ş/g, 's')
+        .replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ç/g, 'c')
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function showToast(msg, type = '') {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.className = 'toast show ' + type;
+      clearTimeout(el._t);
+      el._t = setTimeout(() => { el.className = 'toast'; }, 2200);
+    }
+
+    function renderCategories() {
+      const grid = document.getElementById('categoryGrid');
+      const selEl = document.getElementById('selectedSummary');
+      const poolEl = document.getElementById('poolSummary');
+      if (!grid) return;
+
+      grid.innerHTML = '';
+      let totalSelectedItems = 0;
+
+      CATEGORIES.forEach(cat => {
+        const isSel = state.selected.includes(cat.id);
+        if (isSel) totalSelectedItems += cat.items.length;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cat-card' + (isSel ? ' selected' : '');
+        btn.onclick = () => toggleCategory(cat.id);
+        btn.innerHTML = `
+          <span class="cat-emoji">${cat.emoji}</span>
+          <span>
+            <span class="cat-name">${cat.name}</span>
+            <span class="cat-count">${cat.items.length} öğe</span>
+          </span>
+        `;
+        grid.appendChild(btn);
+      });
+
+      if (selEl) selEl.textContent = state.selected.length + ' kategori seçili';
+      if (poolEl) poolEl.textContent = totalSelectedItems + ' benzersiz öğe · Sınırsız döngü';
+    }
+
+    function toggleCategory(id) {
+      if (state.selected.includes(id)) {
+        state.selected = state.selected.filter(x => x !== id);
+      } else {
+        state.selected.push(id);
+      }
+      renderCategories();
+    }
+
+    function selectAllCategories() {
+      state.selected = CATEGORIES.map(c => c.id);
+      renderCategories();
+    }
+
+    function clearCategories() {
+      state.selected = [];
+      renderCategories();
+    }
+
+    function switchRoomTab(tab) {
+      const createPane = document.getElementById('roomCreatePane');
+      const joinPane = document.getElementById('roomJoinPane');
+      const createBtn = document.getElementById('tabCreateBtn');
+      const joinBtn = document.getElementById('tabJoinBtn');
+      if (tab === 'create') {
+        createPane.classList.remove('hidden');
+        joinPane.classList.add('hidden');
+        createBtn.classList.add('active');
+        joinBtn.classList.remove('active');
+      } else {
+        createPane.classList.add('hidden');
+        joinPane.classList.remove('hidden');
+        createBtn.classList.remove('active');
+        joinBtn.classList.add('active');
+      }
+    }
+
+    function createNewRoom() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let code = '';
+      for (let i = 0; i < 5; i++) code += chars[Math.floor(Math.random() * chars.length)];
+      document.getElementById('roomCodeBox').textContent = code;
+      const st = document.getElementById('createStatusText');
+      if (st) st.textContent = 'Yeni kod hazır. "Odayı Kur & Bekle" butonuna tıkla.';
+      const myNick = (document.getElementById('myNickInput').value || '').trim() || 'Oyuncu';
+      try {
+        localStorage.setItem('rem_active_room', code);
+        localStorage.setItem('rem_room_' + code, JSON.stringify({
+          createdAt: Date.now(),
+          hostNick: myNick,
+          selected: state.selected,
+          status: 'draft'
+        }));
+      } catch (e) {}
+    }
+
+    function openRoomAndWait() {
+      const codeEl = document.getElementById('roomCodeBox');
+      let code = (codeEl.textContent || '').trim();
+      if (!code || code === '-----') {
+        createNewRoom();
+        code = (codeEl.textContent || '').trim();
+      }
+      const myNick = (document.getElementById('myNickInput').value || '').trim() || 'Oyuncu';
+      const st = document.getElementById('createStatusText');
+      try {
+        localStorage.setItem('rem_active_room', code);
+        localStorage.setItem('rem_room_' + code, JSON.stringify({
+          createdAt: Date.now(),
+          hostNick: myNick,
+          selected: state.selected,
+          status: 'waiting',
+          guestNick: ''
+        }));
+      } catch (e) {}
+      if (st) st.textContent = `Oda kuruldu! (${code}) Birinin katılması bekleniyor…`;
+      showToast(`Oda ${code} kuruldu! Arkadaşın katılınca oyun otomatik başlayacak.`, 'ok');
+    }
+
+    function copyRoomLink() {
+      const code = document.getElementById('roomCodeBox').textContent.trim();
+      if (!code || code === '-----') return;
+      const url = location.href.split('?')[0] + '?oda=' + code;
+      const ta = document.createElement('textarea');
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Oda bağlantısı kopyalandı: ' + code, 'ok');
+      } catch (e) {
+        showToast('Kod: ' + code, 'warn');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function joinRoomByCode() {
+      const input = document.getElementById('joinCodeInput');
+      const code = (input.value || '').toUpperCase().replace(/[^A-Z0-9]/g, '').trim();
+      const statusEl = document.getElementById('joinStatusText');
+      if (code.length !== 5) {
+        showToast('Lütfen 5 haneli geçerli bir oda kodu gir.', 'warn');
+        return;
+      }
+      document.getElementById('roomCodeBox').textContent = code;
+      const myNick = (document.getElementById('myNickInput').value || '').trim() || 'Oyuncu';
+      let hostName = 'Rakip';
+      try {
+        const saved = localStorage.getItem('rem_room_' + code);
+        if (saved) {
+          const data = JSON.parse(saved);
+          if (data.hostNick) hostName = data.hostNick;
+          if (Array.isArray(data.selected) && data.selected.length > 0) {
+            state.selected = data.selected;
+            renderCategories();
+          }
+          localStorage.setItem('rem_room_' + code, JSON.stringify({
+            ...data,
+            status: 'started',
+            guestNick: myNick,
+            startedAt: Date.now()
+          }));
+        }
+      } catch (e) {}
+      state.players[1].name = hostName;
+      statusEl.textContent = code + ' odasına katıldın! Kurucu: ' + hostName;
+      showToast(code + ' kodlu odaya katıldın! Oyun başlıyor...', 'ok');
+      setTimeout(() => { startMatch(); }, 350);
+    }
+
+    function buildDeck() {
+      const pool = [];
+      CATEGORIES.forEach(cat => {
+        if (!state.selected.includes(cat.id)) return;
+        cat.items.forEach(item => {
+          pool.push({ ...item, catName: cat.name, catEmoji: cat.emoji });
+        });
+      });
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      return pool;
+    }
+
+    async function fetchWikiImage(wikiTitle) {
+      if (!wikiTitle) return null;
+      if (imageCache.has(wikiTitle)) return imageCache.get(wikiTitle);
+      try {
+        const res = await fetch('https://tr.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(wikiTitle));
+        if (!res.ok) throw new Error('no wiki');
+        const data = await res.json();
+        const url = (data.thumbnail && data.thumbnail.source) || (data.originalimage && data.originalimage.source) || null;
+        if (url) {
+          imageCache.set(wikiTitle, url);
+          return url;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    async function nextCard() {
+      if (state.deck.length === 0) state.deck = buildDeck();
+      const item = state.deck.pop();
+      state.current = item;
+
+      document.getElementById('cardCategoryBadge').textContent = item.catEmoji + ' ' + item.catName;
+      const mediaEl = document.getElementById('cardMedia');
+
+      if (item.sample) {
+        mediaEl.innerHTML = `<div class="lang-sample">${item.sample}</div>`;
+        return;
+      }
+
+      if (item.flag) {
+        const flagUrl = `https://flagcdn.com/w640/${item.flag}.png`;
+        mediaEl.innerHTML = `<img src="${flagUrl}" alt="Ülke bayrağı" style="background:#fff;padding:6px;border-radius:12px;" onerror="nextCard()" />`;
+        return;
+      }
+
+      if (item.domain) {
+        const logoUrl = `https://logo.clearbit.com/${item.domain}?size=512`;
+        mediaEl.innerHTML = `<div class="muted">Logo yükleniyor…</div>`;
+        const img = new Image();
+        img.onload = () => {
+          if (state.current === item) {
+            mediaEl.innerHTML = `<div class="logo-crop-wrap"><img src="${logoUrl}" alt="Araba logosu" /></div>`;
+          }
+        };
+        img.onerror = async () => {
+          const wikiUrl = await fetchWikiImage(item.wiki);
+          if (state.current !== item) return;
+          if (wikiUrl) {
+            mediaEl.innerHTML = `<div class="logo-crop-wrap"><img src="${wikiUrl}" alt="Araba logosu" /></div>`;
+          } else {
+            nextCard();
+          }
+        };
+        img.src = logoUrl;
+        return;
+      }
+
+      mediaEl.innerHTML = `<div class="muted">Fotoğraf yükleniyor…</div>`;
+      const imgUrl = await fetchWikiImage(item.wiki);
+      if (state.current !== item) return;
+
+      if (imgUrl) {
+        mediaEl.innerHTML = `<img src="${imgUrl}" alt="Tahmin görseli" onerror="nextCard()" />`;
+      } else {
+        nextCard();
+      }
+    }
+
+    function startMatch() {
+      if (state.selected.length === 0) {
+        showToast('En az 1 kategori seçmelisin!', 'warn');
+        return;
+      }
+
+      const myNick = (document.getElementById('myNickInput').value || '').trim() || 'Sen';
+      const oppNick = state.players[1].name && state.players[1].name !== '2. Oyuncu' ? state.players[1].name : 'Rakip';
+
+      state.players = [
+        { name: myNick, score: 0, time: START_SECONDS },
+        { name: oppNick, score: 0, time: START_SECONDS }
+      ];
+      state.turn = 0;
+      state.deck = buildDeck();
+      state.active = true;
+      state.isTransitioning = false;
+
+      document.getElementById('homeScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('gameScreen').classList.remove('hidden');
+
+      document.getElementById('p1Name').textContent = myNick;
+      document.getElementById('p2Name').textContent = oppNick;
+      document.getElementById('matchCatInfo').textContent = state.selected.length + ' kategori · Sınırsız';
+
+      nextCard();
+      updateUI();
+      startClock();
+      document.getElementById('guessInput').focus();
+    }
+
+    function startClock() {
+      clearInterval(state.timer);
+      state.timer = setInterval(() => {
+        if (!state.active) return;
+        const p = state.players[state.turn];
+        p.time = Math.max(0, p.time - 1);
+        updateUI();
+        if (p.time <= 0) finishGame();
+      }, 1000);
+    }
+
+    function updateUI() {
+      document.getElementById('p1Score').textContent = state.players[0].score;
+      document.getElementById('p2Score').textContent = state.players[1].score;
+
+      const t1 = document.getElementById('p1Time');
+      const t2 = document.getElementById('p2Time');
+      t1.textContent = state.players[0].time;
+      t2.textContent = state.players[1].time;
+      t1.classList.toggle('low', state.players[0].time <= 10);
+      t2.classList.toggle('low', state.players[1].time <= 10);
+
+      document.getElementById('p1Box').classList.toggle('active', state.turn === 0);
+      document.getElementById('p2Box').classList.toggle('active', state.turn === 1);
+    }
+
+    function isMatch(text, item) {
+      if (!text || !item) return false;
+      const nText = normalizeTr(text);
+      if (!nText) return false;
+      const candidates = [item.name, ...(item.aliases || [])].map(normalizeTr);
+      return candidates.some(c => c && (nText === c || nText.includes(c)));
+    }
+
+    function handleCorrect() {
+      if (!state.active || state.isTransitioning) return;
+      state.isTransitioning = true;
+
+      state.players[state.turn].score += 1;
+      showToast('Doğru! +1 Puan · Sıra geçiyor', 'ok');
+      state.turn = state.turn === 0 ? 1 : 0;
+      updateUI();
+      nextCard();
+
+      setTimeout(() => { state.isTransitioning = false; }, 800);
+    }
+
+    function handleTextGuess(e) {
+      if (e) e.preventDefault();
+      if (!state.active || !state.current) return;
+      const input = document.getElementById('guessInput');
+      const val = (input.value || '').trim();
+      if (!val) return;
+      input.value = '';
+      if (isMatch(val, state.current)) {
+        handleCorrect();
+      } else {
+        showToast('Yanlış tahmin, tekrar dene!', 'warn');
+      }
+    }
+
+    function passCard() {
+      if (!state.active || state.isTransitioning) return;
+      state.isTransitioning = true;
+      const skippedName = state.current ? state.current.name : '';
+      showToast(skippedName ? `Pas geçildi! Cevap: ${skippedName}` : 'Pas geçildi', 'warn');
+      setTimeout(() => {
+        nextCard();
+        state.isTransitioning = false;
+      }, 650);
+    }
+
+    function toggleMic(e) {
+      if (e) { e.preventDefault(); e.stopPropagation(); }
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        showToast('Tarayıcın sesli tanımayı desteklemiyor. Yazarak oynayabilirsin.', 'err');
+        return;
+      }
+
+      if (state.micActive) {
+        stopMic();
+        return;
+      }
+
+      try {
+        const rec = new SR();
+        rec.lang = 'tr-TR';
+        rec.continuous = true;
+        rec.interimResults = true;
+
+        rec.onstart = () => {
+          state.micActive = true;
+          document.getElementById('micBtn').textContent = '🔴 Mikrofonu Kapat';
+          document.getElementById('micStatusText').textContent = 'Dinleniyor… (PAS sadece butona tıklayarak çalışır)';
+        };
+
+        rec.onresult = (event) => {
+          if (!state.active || !state.current || state.isTransitioning) return;
+          let transcript = '';
+          for (let i = event.resultIndex; i < event.results.length; i++) {
+            transcript += event.results[i][0].transcript + ' ';
+          }
+          const clean = transcript.trim();
+          document.getElementById('lastHeardText').textContent = clean ? 'Duyulan: "' + clean + '"' : '';
+          if (clean && clean !== state.lastMatchedTranscript && isMatch(clean, state.current)) {
+            state.lastMatchedTranscript = clean;
+            handleCorrect();
+          }
+        };
+
+        rec.onerror = (ev) => {
+          if (ev.error === 'no-speech') return;
+          showToast('Mikrofon uyarısı: ' + ev.error, 'warn');
+        };
+
+        rec.onend = () => {
+          if (state.micActive && state.active) {
+            setTimeout(() => {
+              if (state.micActive && state.active && state.recognition === rec) {
+                try { rec.start(); } catch (err) {}
+              }
+            }, 250);
+          }
+        };
+
+        state.recognition = rec;
+        rec.start();
+      } catch (err) {
+        showToast('Mikrofon başlatılamadı.', 'err');
+      }
+    }
+
+    function stopMic() {
+      state.micActive = false;
+      if (state.recognition) {
+        try { state.recognition.stop(); } catch (e) {}
+        state.recognition = null;
+      }
+      const btn = document.getElementById('micBtn');
+      if (btn) btn.textContent = '🎤 Mikrofonu Aç';
+      const st = document.getElementById('micStatusText');
+      if (st) st.textContent = 'Mikrofon kapalı. PAS yalnızca butona tıklayarak çalışır.';
+    }
+
+    function finishGame() {
+      state.active = false;
+      clearInterval(state.timer);
+      stopMic();
+
+      const p1 = state.players[0];
+      const p2 = state.players[1];
+      let winner = 'Berabere!';
+      if (p1.time <= 0 && p2.time > 0) winner = p2.name + ' Kazandı!';
+      else if (p2.time <= 0 && p1.time > 0) winner = p1.name + ' Kazandı!';
+      else if (p1.score > p2.score) winner = p1.name + ' Kazandı!';
+      else if (p2.score > p1.score) winner = p2.name + ' Kazandı!';
+
+      document.getElementById('winnerTitle').textContent = winner;
+      document.getElementById('finalScoreText').textContent = `${p1.name}: ${p1.score} puan (${p1.time} sn) — ${p2.name}: ${p2.score} puan (${p2.time} sn)`;
+
+      document.getElementById('gameScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.remove('hidden');
+    }
+
+    function endGameEarly() {
+      finishGame();
+    }
+
+    function goHome() {
+      state.active = false;
+      clearInterval(state.timer);
+      stopMic();
+      document.getElementById('gameScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('homeScreen').classList.remove('hidden');
+      document.getElementById('matchCatInfo').textContent = '';
+    }
+
+    (function init() {
+      renderCategories();
+      createNewRoom();
+      window.addEventListener('storage', (ev) => {
+        if (!ev.key || !ev.key.startsWith('rem_room_') || !ev.newValue) return;
+        const activeCode = (document.getElementById('roomCodeBox').textContent || '').trim();
+        if (ev.key !== 'rem_room_' + activeCode) return;
+        try {
+          const data = JSON.parse(ev.newValue);
+          if (data.status === 'started' && !state.active) {
+            state.players[1].name = data.guestNick || 'Rakip';
+            showToast((data.guestNick || 'Arkadaşın') + ' odaya katıldı! Oyun başlıyor…', 'ok');
+            startMatch();
+          }
+        } catch (e) {}
+      });
+      const params = new URLSearchParams(location.search);
+      const oda = params.get('oda');
+      if (oda) {
+        switchRoomTab('join');
+        document.getElementById('joinCodeInput').value = oda.toUpperCase();
+        joinRoomByCode();
+      }
+    })();
+  </script>
+</body>
+</html>
